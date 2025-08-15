@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boost & Bloom Activities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* A light gray background */
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1-px rgba(0, 0, 0, 0.06);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .boost-section {
+            background-color: #e5f5f5; /* A light, calming blue-green */
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .bloom-section {
+            background-color: #fff4e5; /* A light, warm orange */
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .boost-title {
+            color: #1a535c; /* Darker blue-green */
+            font-weight: bold;
+        }
+        .bloom-title {
+            color: #b76e26; /* Darker orange */
+            font-weight: bold;
+        }
+        .activity-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #3b82f6; /* A nice primary blue */
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .tts-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 8px;
+            color: #3b82f6;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+        .gemini-feature {
+            background-color: #e0f2fe;
+            border: 1px dashed #93c5fd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: center;
+        }
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-2">⭐ Boost & Bloom Activities ⭐</h1>
+            <p class="text-xl text-gray-600">Finished early? Great! Choose an activity to continue building your skills.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Activity 1: Ten-Word Story Challenge -->
+            <div class="card bg-white">
+                <h2 class="activity-title">1. Ten-Word Story Challenge ✍️ <button class="tts-button" onclick="readText('Write a complete story using about ten words. Your story needs a beginning, a middle, and an end. Try to make every word count!')">🔊</button></h2>
+                <div class="mb-4 text-gray-700">
+                    <p class="font-semibold mb-1">Instructions:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Click "Get a Word" for inspiration.</li>
+                        <li>Write a complete story using about ten words.</li>
+                        <li>You **must** use the word you generated in your story.</li>
+                        <li>Your story needs a beginning, a middle, and an end.</li>
+                    </ul>
+                </div>
+                <div class="boost-section">
+                    <p class="boost-title">Boost Example: <button class="tts-button" onclick="readText('A lone astronaut looked down on a silent, peaceful, blue planet.')">🔊</button></p>
+                    <p class="mt-2 italic">"A lone astronaut looked down on a silent, peaceful, blue planet."</p>
+                </div>
+                <div class="bloom-section">
+                    <p class="bloom-title">Bloom Example: <button class="tts-button" onclick="readText('The wizard’s last spell broke the curse, but his own magic faded.')">🔊</button></p>
+                    <p class="mt-2 italic">"The wizard’s last spell broke the curse, but his own magic faded."</p>
+                </div>
+                <div class="gemini-feature">
+                    <button id="sixWordStoryBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out">
+                        Get a Word ✨
+                    </button>
+                    <div id="sixWordStoryOutput" class="mt-4 text-gray-800 text-left italic"></div>
+                </div>
+            </div>
+
+            <!-- Activity 2: Vocabulary Scavenger Hunt -->
+            <div class="card bg-white">
+                <h2 class="activity-title">2. Vocabulary Scavenger Hunt 📖 <button class="tts-button" onclick="readText('Find a word you dont know in the book you are reading. Write down the word and the full sentence it is in. Using clues from the sentence, try to figure out what the word means. Finally, use the word in a new sentence of your own.')">🔊</button></h2>
+                <div class="mb-4 text-gray-700">
+                    <p class="font-semibold mb-1">Instructions:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Find a word you don't know in the book you're reading.</li>
+                        <li>Write down the word and the full sentence it's in.</li>
+                        <li>Using clues from the sentence, try to figure out what the word means.</li>
+                        <li>Finally, use the word in a new sentence of your own.</li>
+                    </ul>
+                </div>
+                <div class="boost-section">
+                    <p class="boost-title">Boost Example: <button class="tts-button" onclick="readText('Word: elated. My guess: It means really happy. My sentence: I was elated to find out we had no homework.')">🔊</button></p>
+                    <p class="mt-2"><strong>Word:</strong> "elated"<br><strong>My guess:</strong> It means "really happy."<br><strong>My sentence:</strong> "I was elated to find out we had no homework."</p>
+                </div>
+                <div class="bloom-section">
+                    <p class="bloom-title">Bloom Example: <button class="tts-button" onclick="readText('Word: capricious. My guess: It means unpredictable or prone to sudden changes. My sentence: The teams capricious performance made it impossible to predict the outcome of the game.')">🔊</button></p>
+                    <p class="mt-2"><strong>Word:</strong> "capricious"<br><strong>My guess:</strong> It means "unpredictable or prone to sudden changes."<br><strong>My sentence:</strong> "The team's capricious performance made it impossible to predict the outcome of the game."</p>
+                </div>
+                <div class="gemini-feature">
+                    <label for="vocabWord" class="block mb-2 text-sm font-medium text-gray-900">Enter a word:</label>
+                    <input type="text" id="vocabWord" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="e.g., tenacious" />
+                    <button id="defineWordBtn" class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out">
+                        Define & Give Example ✨
+                    </button>
+                    <div id="vocabOutput" class="mt-4 text-gray-800 text-left"></div>
+                </div>
+            </div>
+
+            <!-- Activity 3: Character Profile -->
+            <div class="card bg-white">
+                <h2 class="activity-title">3. Character Profile 🤔 <button class="tts-button" onclick="readText('Pick a character from the book you are reading. List at least three of their personality traits. For each trait, find a specific sentence or quote from the book that proves your point. Write a short paragraph explaining the character\'s main goal in the story.')">🔊</button></h2>
+                <div class="mb-4 text-gray-700">
+                    <p class="font-semibold mb-1">Instructions:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Pick a character from the book you are reading.</li>
+                        <li>List at least three of their personality traits.</li>
+                        <li>For each trait, find a specific sentence or quote from the book that proves your point.</li>
+                        <li>Write a short paragraph explaining the character's main goal in the story.</li>
+                    </ul>
+                </div>
+                <div class="boost-section">
+                    <p class="boost-title">Boost Example (for Milo): <button class="tts-button" onclick="readText('Trait: Curious. Evidence: He drove his car all the way to the Doldrums without even noticing.')">🔊</button></p>
+                    <p class="mt-2"><strong>Trait:</strong> Curious<br><strong>Evidence:</strong> He drove his car all the way to the Doldrums without even noticing.</p>
+                </div>
+                <div class="bloom-section">
+                    <p class="bloom-title">Bloom Example (for Milo): <button class="tts-button" onclick="readText('Trait: Thoughtful. Evidence: He understands that the Doldrums are not a place on a map but a state of mind, and that his own idleness and lack of purpose led him there.')">🔊</button></p>
+                    <p class="mt-2"><strong>Trait:</strong> Thoughtful.<br><strong>Evidence:</strong> He understands that the Doldrums are not a place on a map but a state of mind, and that his own idleness and lack of purpose led him there.</p>
+                </div>
+                <div class="gemini-feature">
+                    <label for="characterName" class="block mb-2 text-sm font-medium text-gray-900">Brainstorm traits for:</label>
+                    <input type="text" id="characterName" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="e.g., Milo" />
+                    <button id="generateTraitsBtn" class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out">
+                        Brainstorm Traits ✨
+                    </button>
+                    <div id="traitsOutput" class="mt-4 text-gray-800 italic"></div>
+                </div>
+            </div>
+
+            <!-- Activity 4: Persuasive Letter Writing -->
+            <div class="card bg-white">
+                <h2 class="activity-title">4. Persuasive Letter Writing 🗣️ <button class="tts-button" onclick="readText('Think of something you want to change or improve at our school. Write a short letter to a specific person. Start by clearly stating your main idea. Give at least two reasons why your idea is a good one. Write a strong concluding sentence that asks them to consider your idea.')">🔊</button></h2>
+                <div class="mb-4 text-gray-700">
+                    <p class="font-semibold mb-1">Instructions:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Think of something you want to change or improve at our school.</li>
+                        <li>Write a short letter to a specific person (like the principal or a teacher).</li>
+                        <li>Start by clearly stating your main idea.</li>
+                        <li>Give at least two reasons why your idea is a good one.</li>
+                        <li>Write a strong concluding sentence that asks them to consider your idea.</li>
+                    </ul>
+                </div>
+                <div class="boost-section">
+                    <p class="boost-title">Boost Example: <button class="tts-button" onclick="readText('My Idea: We should have an art club that meets after school. Reasons: It would give students a fun, creative outlet and teach them new skills.')">🔊</button></p>
+                    <p class="mt-2"><strong>My Idea:</strong> We should have an art club that meets after school.</p>
+                </div>
+                <div class="bloom-section">
+                    <p class="bloom-title">Bloom Example: <button class="tts-button" onclick="readText('My Idea: I believe our school should implement a formal peer-tutoring program for core subjects.')">🔊</button></p>
+                    <p class="mt-2"><strong>My Idea:</strong> I believe our school should implement a formal peer-tutoring program for core subjects.</p>
+                </div>
+                <div class="gemini-feature">
+                    <h3 class="block mb-2 text-sm font-medium text-gray-900">Need a topic?</h3>
+                    <button id="generateRandomTopicBtn" class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out">
+                        Get a Topic ✨
+                    </button>
+                    <div id="randomTopicOutput" class="mt-4 text-center text-gray-800 italic"></div>
+                </div>
+            </div>
+
+            <!-- Activity 5: Poetry Builder Challenge -->
+            <div class="card bg-white">
+                <h2 class="activity-title">5. Poetry Builder Challenge 📝 <button class="tts-button" onclick="readText('Write a short poem based on a given prompt. Try to use an interesting literary element to make your poem more creative and expressive.')">🔊</button></h2>
+                <div class="mb-4 text-gray-700">
+                    <p class="font-semibold mb-1">Instructions:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Write a short poem about a simple topic like "rain" or "a playground."</li>
+                        <li>Try to use an interesting literary element to make your poem more creative and expressive.</li>
+                    </ul>
+                </div>
+                <div class="boost-section">
+                    <p class="boost-title">Boost Example (Haiku): <button class="tts-button" onclick="readText('Example: Wet streets shine like glass. A lone car splashes on by. Gray clouds fill the sky.')">🔊</button></p>
+                    <p class="mt-2 italic">Wet streets shine like glass,<br>A lone car splashes on by,<br>Gray clouds fill the sky.</p>
+                </div>
+                <div class="bloom-section">
+                    <p class="bloom-title">Bloom Example (Free Verse with Personification): <button class="tts-button" onclick="readText('Example: The playground sighs in the afternoon sun, waiting for feet to fly. The rusty swings hang still, whispering old secrets to the wind.')">🔊</button></p>
+                    <p class="mt-2 italic">The playground sighs in the afternoon sun,<br>waiting for feet to fly.<br>The rusty swings hang still,<br>whispering old secrets to the wind.</p>
+                </div>
+                <div class="gemini-feature">
+                    <button id="generateLiteraryElementBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out">
+                        Get a Literary Element ✨
+                    </button>
+                    <div id="literaryElementOutput" class="mt-4 text-center text-gray-800 italic"></div>
+                </div>
+            </div>
+
+            <!-- Activity 6: Continue the Story -->
+            <div class="card bg-white">
+                <h2 class="activity-title">6. Continue the Story 🖋️ <button class="tts-button" onclick="readText('Choose a story starter card from the designated box. Read the first few sentences carefully. Write a short paragraph to continue the story. Try to add a new character, an interesting detail, or a surprising event to keep the reader engaged.')">🔊</button></h2>
+                <div class="mb-4 text-gray-700">
+                    <p class="font-semibold mb-1">Instructions:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Start by clicking the "Get a Story Starter" button to generate a new beginning sentence.</li>
+                        <li>Read the sentence carefully and then write your own short paragraph (3-5 sentences) to continue the story.</li>
+                        <li>Try to add a new character, an interesting detail, or a surprising event to keep the reader engaged.</li>
+                    </ul>
+                </div>
+                <div class="boost-section">
+                    <p class="boost-title">Boost Example: <button class="tts-button" onclick="readText('Story Starter: A mysterious key is found on a deserted island. Continuation: He picked up the key, its cold weight heavy in his palm.')">🔊</button></p>
+                    <p class="mt-2"><strong>Story Starter:</strong> A mysterious key is found on a deserted island. <strong>Continuation:</strong> He picked up the key, its cold weight heavy in his palm.</p>
+                </div>
+                <div class="bloom-section">
+                    <p class="bloom-title">Bloom Example: <button class="tts-button" onclick="readText('Story Starter: A sinister hiss is heard in a clockmaker\'s shop. Continuation: Elara\'s hand instinctively went to the small silver key hanging from her apron. She knew what it meant: a broken timeline had somehow found its way inside.')">🔊</button></p>
+                    <p class="mt-2"><strong>Story Starter:</strong> A sinister hiss is heard in a clockmaker's shop. <strong>Continuation:</strong> Elara's hand instinctively went to the small silver key hanging from her apron. She knew what it meant: a broken timeline had somehow found its way inside.</p>
+                </div>
+                <div class="gemini-feature">
+                    <button id="getStoryStarterBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out">
+                        Get a Story Starter ✨
+                    </button>
+                    <div id="storyOutput" class="mt-4 text-gray-800 italic"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <audio id="audioPlayer" class="hidden"></audio>
+
+    <script>
+        const apiKey = "";
+
+        // Text-to-Speech Function
+        async function readText(text) {
+            const player = document.getElementById('audioPlayer');
+            player.pause();
+            player.currentTime = 0;
+            
+            const payload = {
+                contents: [{
+                    parts: [{ text: text }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Puck" }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+
+                if (audioData) {
+                    // Utility function to convert base64 to ArrayBuffer
+                    const base64ToArrayBuffer = (base64) => {
+                        const binaryString = window.atob(base64);
+                        const len = binaryString.length;
+                        const bytes = new Uint8Array(len);
+                        for (let i = 0; i < len; i++) {
+                            bytes[i] = binaryString.charCodeAt(i);
+                        }
+                        return bytes.buffer;
+                    };
+
+                    // Utility function to convert PCM to WAV format
+                    const pcmToWav = (pcmData, sampleRate) => {
+                        const pcm16 = new Int16Array(pcmData);
+                        const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+                        const view = new DataView(buffer);
+
+                        // WAV header
+                        function writeString(view, offset, string) {
+                            for (let i = 0; i < string.length; i++) {
+                                view.setUint8(offset + i, string.charCodeAt(i));
+                            }
+                        }
+                        writeString(view, 0, 'RIFF'); // RIFF identifier
+                        view.setUint32(4, 36 + pcm16.length * 2, true); // file size
+                        writeString(view, 8, 'WAVE'); // WAV format
+                        writeString(view, 12, 'fmt '); // 'fmt ' chunk
+                        view.setUint32(16, 16, true); // chunk size
+                        view.setUint16(20, 1, true); // compression code (1 = PCM)
+                        view.setUint16(22, 1, true); // number of channels
+                        view.setUint32(24, sampleRate, true); // sample rate
+                        view.setUint32(28, sampleRate * 2, true); // average bytes per second
+                        view.setUint16(32, 2, true); // block align
+                        view.setUint16(34, 16, true); // significant bits per sample
+                        writeString(view, 36, 'data'); // 'data' chunk
+                        view.setUint32(40, pcm16.length * 2, true); // data chunk size
+
+                        // Write PCM data
+                        let offset = 44;
+                        for (let i = 0; i < pcm16.length; i++) {
+                            view.setInt16(offset, pcm16[i], true);
+                            offset += 2;
+                        }
+
+                        return new Blob([view], { type: 'audio/wav' });
+                    };
+
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const wavBlob = pcmToWav(pcmData, 24000); // The API uses a sample rate of 24000
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    player.src = audioUrl;
+                    player.play();
+                } else {
+                    console.error('No audio data received');
+                }
+            } catch (error) {
+                console.error('Error with TTS API:', error);
+            }
+        }
+        
+        async function fetchGemini(prompt, outputElement) {
+            outputElement.innerHTML = '<div class="loading-spinner"></div>';
+            let chatHistory = [];
+            chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+            const payload = { contents: chatHistory };
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    outputElement.innerHTML = text;
+                } else {
+                    outputElement.innerHTML = 'Sorry, something went wrong. Please try again.';
+                }
+            } catch (error) {
+                console.error('Error with Gemini API:', error);
+                outputElement.innerHTML = 'An error occurred. Please try again.';
+            }
+        }
+
+        async function fetchGeminiWithSchema(prompt, outputElement, schema) {
+            outputElement.innerHTML = '<div class="loading-spinner"></div>';
+            let chatHistory = [];
+            chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+            const payload = { 
+                contents: chatHistory, 
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: schema
+                }
+            };
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const result = await response.json();
+                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (jsonText) {
+                    const parsedJson = JSON.parse(jsonText);
+                    return parsedJson;
+                } else {
+                    outputElement.innerHTML = 'Sorry, something went wrong. Please try again.';
+                    return null;
+                }
+            } catch (error) {
+                console.error('Error with Gemini API:', error);
+                outputElement.innerHTML = 'An error occurred. Please try again.';
+                return null;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('sixWordStoryBtn').addEventListener('click', () => {
+                const outputElement = document.getElementById('sixWordStoryOutput');
+                const prompt = "Generate a single, interesting noun for a 6th-grade student to use in a ten-word story. Do not include any extra text, only the word itself.";
+                
+                const wordDefinitionSchema = {
+                    type: "OBJECT",
+                    properties: {
+                        word: { type: "STRING" },
+                        definition: { type: "STRING" }
+                    },
+                    propertyOrdering: ["word", "definition"]
+                };
+
+                fetchGeminiWithSchema(prompt, outputElement, wordDefinitionSchema).then(result => {
+                    if (result) {
+                        outputElement.innerHTML = `<p class="font-bold">Word: ${result.word}</p><p><b>Definition:</b> ${result.definition}</p>`;
+                    }
+                });
+            });
+
+            document.getElementById('defineWordBtn').addEventListener('click', async () => {
+                const outputElement = document.getElementById('vocabOutput');
+                const word = document.getElementById('vocabWord').value;
+                if (!word.trim()) {
+                    outputElement.innerHTML = 'Please enter a word.';
+                    return;
+                }
+
+                const prompt = `Provide a simple definition for the word "${word}" in a way a 6th grader would understand. Also, provide a sentence example using the word.`;
+
+                const wordDefinitionSchema = {
+                    type: "OBJECT",
+                    properties: {
+                        definition: { type: "STRING" },
+                        example: { type: "STRING" }
+                    },
+                    propertyOrdering: ["definition", "example"]
+                };
+
+                const result = await fetchGeminiWithSchema(prompt, outputElement, wordDefinitionSchema);
+                if (result) {
+                    outputElement.innerHTML = `<p><b>Definition:</b> ${result.definition}</p><p><b>Example:</b> ${result.example}</p>`;
+                }
+            });
+            
+            document.getElementById('generateTraitsBtn').addEventListener('click', () => {
+                const outputElement = document.getElementById('traitsOutput');
+                const characterName = document.getElementById('characterName').value;
+                if (!characterName.trim()) {
+                    outputElement.innerHTML = 'Please enter a character name.';
+                    return;
+                }
+                const prompt = `Generate a list of 5-7 key personality traits for the character: ${characterName}. Do not include any extra introductory or concluding text.`;
+                fetchGemini(prompt, outputElement);
+            });
+            
+            document.getElementById('generateRandomTopicBtn').addEventListener('click', () => {
+                const outputElement = document.getElementById('randomTopicOutput');
+                const prompt = `Generate a single, unique, 6th-grade appropriate topic for a persuasive letter. The topic should be something related to school, technology, or community. Do not include any extra introductory or concluding text, only the topic.`;
+                fetchGemini(prompt, outputElement);
+            });
+            
+            document.getElementById('generateLiteraryElementBtn').addEventListener('click', async () => {
+                const outputElement = document.getElementById('literaryElementOutput');
+                const prompt = `Generate a single, unique literary element for a 6th-grade ELA student to use in a poem. Provide a simple definition and a clear example of the element in a sentence or two. The element should be from this list: metaphor, alliteration, simile, personification, onomatopoeia, imagery.`;
+                
+                const literaryElementSchema = {
+                    type: "OBJECT",
+                    properties: {
+                        element: { type: "STRING" },
+                        definition: { type: "STRING" },
+                        example: { type: "STRING" }
+                    },
+                    propertyOrdering: ["element", "definition", "example"]
+                };
+                
+                const result = await fetchGeminiWithSchema(prompt, outputElement, literaryElementSchema);
+                if (result) {
+                    outputElement.innerHTML = `<p class="font-bold">Literary Element: ${result.element}</p><p><b>Definition:</b> ${result.definition}</p><p><b>Example:</b> "${result.example}"</p>`;
+                } else {
+                    outputElement.innerHTML = 'Sorry, something went wrong. Please try again.';
+                }
+            });
+            
+            document.getElementById('getStoryStarterBtn').addEventListener('click', () => {
+                const outputElement = document.getElementById('storyOutput');
+                const prompt = `Generate a single, creative, and engaging story starter sentence for a 6th-grade student. Do not include any extra text before or after the sentence, only the sentence itself.`;
+                fetchGemini(prompt, outputElement);
+            });
+        });
+    </script>
+</body>
+</html>
